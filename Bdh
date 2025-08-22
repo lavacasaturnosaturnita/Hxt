@@ -1,0 +1,73 @@
+--// LocalScript inside StarterGui
+
+local Players = game:GetService("Players")
+local TweenService = game:GetService("TweenService")
+local player = Players.LocalPlayer
+
+-- Create ScreenGui
+local screenGui = Instance.new("ScreenGui")
+screenGui.Name = "GagaHubWarning"
+screenGui.IgnoreGuiInset = true
+screenGui.ResetOnSpawn = false
+screenGui.Parent = player:WaitForChild("PlayerGui")
+
+-- Fullscreen background
+local bg = Instance.new("Frame")
+bg.Size = UDim2.new(1, 0, 1, 0)
+bg.BackgroundColor3 = Color3.fromRGB(20, 0, 0)
+bg.BorderSizePixel = 0
+bg.Parent = screenGui
+
+-- Header text
+local header = Instance.new("TextLabel")
+header.Size = UDim2.new(1, 0, 0.15, 0)
+header.Position = UDim2.new(0, 0, 0.1, 0)
+header.BackgroundTransparency = 1
+header.Text = "GAGA HUB detected suspicious activity"
+header.TextColor3 = Color3.fromRGB(255, 0, 0)
+header.Font = Enum.Font.Arcade
+header.TextScaled = true
+header.Parent = bg
+
+-- Warning message
+local warning = Instance.new("TextLabel")
+warning.Size = UDim2.new(0.9, 0, 0.25, 0)
+warning.Position = UDim2.new(0.05, 0, 0.4, 0)
+warning.BackgroundTransparency = 1
+warning.TextWrapped = true
+warning.Text = "DO NOT LEAVE THE GAME\nTHIS COULD LEAD TO SERIOUS WARNINGS FROM DEVELOPERS\nMAYBE EVEN A BAN"
+warning.TextColor3 = Color3.fromRGB(255, 255, 255)
+warning.Font = Enum.Font.Arcade
+warning.TextScaled = true
+warning.Parent = bg
+
+-- Function to create sliding caution signs
+local function createSlidingWarning()
+    local icon = Instance.new("TextLabel")
+    icon.Size = UDim2.new(0, 50, 0, 50)
+    icon.Position = UDim2.new(math.random(), -25, math.random(), -25)
+    icon.BackgroundTransparency = 1
+    icon.Text = "⚠"
+    icon.TextColor3 = Color3.fromRGB(255, 255, 0)
+    icon.Font = Enum.Font.Arcade
+    icon.TextScaled = true
+    icon.Parent = bg
+
+    -- Pick a random destination
+    local targetPos = UDim2.new(math.random(), -25, math.random(), -25)
+
+    -- Tween movement
+    local tween = TweenService:Create(icon, TweenInfo.new(5, Enum.EasingStyle.Linear), {Position = targetPos})
+    tween:Play()
+
+    -- Fade out when finished
+    tween.Completed:Connect(function()
+        icon:Destroy()
+    end)
+end
+
+-- Keep spawning sliding icons
+while true do
+    createSlidingWarning()
+    task.wait(1)
+end
